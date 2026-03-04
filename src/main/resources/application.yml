@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: order-service
+  profiles:
+    active: dev
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+server:
+  port: 8083
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: never
+
+# ── store-common configuration ────────────────────────────────────────────────
+# Exception handling, Jackson ObjectMapper, and WebClient beans are provided
+# automatically by store-common's auto-configuration.
+# Override individual features below when needed.
+store:
+  common:
+    # exception-handling.enabled: true         # default - set false to disable
+    # jackson.enabled: true                     # default
+    web-client:
+      # enabled: true                           # default
+      connect-timeout-ms: 5000
+      read-timeout-ms: 5000
+      product-service:
+        base-url: http://localhost:8082
+      user-service:
+        base-url: http://localhost:8081
+
+# Legacy property kept for reference — superseded by store.common.web-client.*
+# external:
+#   services:
+#     connect-timeout-ms: 5000
+#     read-timeout-ms: 5000
+#     product-service:
+#       base-url: http://localhost:8082
+#     user-service:
+#       base-url: http://localhost:8081
+

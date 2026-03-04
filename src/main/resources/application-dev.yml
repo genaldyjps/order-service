@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_db
+    username: eazystore
+    password: eazystore_secret
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    com.eazystore: DEBUG
+
+store:
+  common:
+    web-client:
+      product-service:
+        base-url: http://localhost:8082
+      user-service:
+        base-url: http://localhost:8081
